@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Controllers\Admin;
+
+use App\Core\Controller;
+use App\Models\User;
+
+class UserController extends Controller
+{
+    protected User $userModel;
+
+    public function __construct()
+    {
+        $this->userModel = new User();
+    }
+
+    public function index(): void
+    {
+        $this->view('admin/users', [
+            'users' => $this->userModel->all('full_name'),
+        ]);
+    }
+
+    public function store(): void
+    {
+        $this->userModel->createUser(
+            $this->input('username'),
+            $this->input('password'),
+            $this->input('full_name'),
+            $this->input('role'),
+            $this->input('identity_number')
+        );
+
+        $this->redirect('/admin/users');
+    }
+
+    public function update(): void
+    {
+        $id = (int) $this->input('user_id');
+
+        $this->userModel->update($id, [
+            'full_name'       => $this->input('full_name'),
+            'role'            => $this->input('role'),
+            'identity_number' => $this->input('identity_number'),
+        ]);
+
+        $this->redirect('/admin/users');
+    }
+
+    public function destroy(): void
+    {
+        $id = (int) $this->input('user_id');
+        $this->userModel->delete($id);
+        $this->redirect('/admin/users');
+    }
+}
