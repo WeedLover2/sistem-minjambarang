@@ -1,0 +1,11 @@
+{
+    "name": "sekolah/peminjaman-barang",
+    "type": "project",
+    "authors": [
+        {
+            "name": "GrassEater2",
+            "email": "tiantirta@gmail.com"
+        }
+    ],
+    "require": {}
+}
