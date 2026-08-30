@@ -25,7 +25,7 @@ class ItemProposal extends Model
     public function findPending(): array
     {
         $stmt = $this->db->prepare(
-            "SELECT p.*, u.full_name
+            "SELECT p.*, u.full_name, u.role
              FROM item_proposals p
              JOIN users u ON u.user_id = p.user_id
              WHERE p.status = 'PENDING'

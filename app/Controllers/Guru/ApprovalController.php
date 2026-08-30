@@ -16,9 +16,11 @@ class ApprovalController extends Controller
 
     public function index(): void
     {
-        // Restricted: hanya data milik user login
+        $borrowings = $this->borrowingModel->findForUserMonitor((int) $_SESSION['user_id']);
+
         $this->view('guru/my-approvals', [
-            'borrowings' => $this->borrowingModel->findByUser($_SESSION['user_id']),
+            'requests' => $borrowings,
+            'borrowings' => $borrowings,
         ]);
     }
 

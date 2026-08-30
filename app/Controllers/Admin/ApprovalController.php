@@ -20,7 +20,9 @@ class ApprovalController extends Controller
     public function index(): void
     {
         $this->view('admin/approvals', [
-            'approvals' => $this->borrowingModel->findPendingApprovals(),
+            'pending'  => $this->borrowingModel->findPendingApprovals(),
+            'rejected' => $this->borrowingModel->findByApprovalStatus('REJECTED'),
+            'approved' => $this->borrowingModel->findByApprovalStatus('APPROVED'),
         ]);
     }
 

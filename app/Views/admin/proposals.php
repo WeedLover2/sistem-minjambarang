@@ -3,21 +3,12 @@
  * Admin > Usulan Barang Baru
  *
  * @var array $proposals  Baris dari tabel `item_proposals` JOIN `users`, status = PENDING.
- *   [ 'proposal_id', 'code', 'item_name', 'applicant_name', 'applicant_context', 'justification' ]
+ *   [ 'proposal_id', 'item_name', 'full_name', 'role', 'justification' ]
  */
 $pageTitle  = 'Daftar Usulan Alat Baru (Admin)';
 $activeMenu = 'proposals';
 
-$proposals = $proposals ?? [
-    [
-        'proposal_id' => 1,
-        'code' => 'REQ-NEW-001',
-        'item_name' => 'Digital Oscilloscope 100MHz (4 Unit)',
-        'applicant_name' => 'Drs. Eko Wahyudi',
-        'applicant_context' => 'Guru Teknik Kapal',
-        'justification' => '',
-    ],
-];
+$proposals = $proposals ?? [];
 
 require __DIR__ . '/../layouts/header.php';
 ?>
@@ -38,10 +29,10 @@ require __DIR__ . '/../layouts/header.php';
   <div class="card" style="box-shadow:none;margin-bottom:14px;">
     <div class="card-header" style="margin-bottom:0;align-items:center;">
       <div>
-        <p class="card-subtitle mb-0"><?= e($p['code']) ?></p>
+        <p class="card-subtitle mb-0">REQ-<?= str_pad((string) $p['proposal_id'], 4, '0', STR_PAD_LEFT) ?></p>
         <p class="card-title" style="margin-top:2px;"><?= e($p['item_name']) ?></p>
         <p class="card-subtitle mb-0">
-          Pemohon: <?= e($p['applicant_name']) ?><?= !empty($p['applicant_context']) ? ' (' . e($p['applicant_context']) . ')' : '' ?>
+          Pemohon: <?= e($p['full_name']) ?><?= !empty($p['role']) ? ' (' . e($p['role']) . ')' : '' ?>
         </p>
         <?php if (!empty($p['justification'])): ?>
           <p class="card-subtitle" style="margin-top:6px;"><?= e($p['justification']) ?></p>

@@ -5,26 +5,19 @@
  * Setiap baris berasal dari tabel `borrowings` JOIN `users` JOIN `items`.
  *
  * @var array $pending   Permohonan approval_status = PENDING.
- *   [ 'ticket', 'applicant_name', 'applicant_role', 'item_name',
- *     'borrow_date', 'purpose', 'borrowing_id' ]
+ *   [ 'borrowing_id', 'full_name', 'role', 'item_name', 'request_date',
+ *     'quantity', 'expected_return_date', 'approval_status', 'lending_status' ]
  * @var array $rejected  Permohonan approval_status = REJECTED.
- *   [ 'ticket', 'applicant_name', 'item_name', 'borrow_date', 'purpose' ]
+ *   [ 'borrowing_id', 'full_name', 'item_name', 'request_date', 'quantity' ]
  * @var array $approved  Permohonan approval_status = APPROVED.
- *   [ 'ticket', 'applicant_name', 'item_name', 'borrow_date', 'return_date', 'pickup_status' ]
+ *   [ 'borrowing_id', 'full_name', 'item_name', 'request_date', 'expected_return_date', 'lending_status' ]
  */
 $pageTitle  = 'Kelola Persetujuan Peminjaman (3 Tabel)';
 $activeMenu = 'approvals';
 
-$pending  = $pending  ?? [
-    ['ticket' => 'TRX-2026-001', 'applicant_name' => 'M. Farhan Pratama', 'applicant_role' => 'siswa', 'item_name' => 'Arduino Uno R3 Starter Kit', 'borrow_date' => '28 Jul 2026', 'purpose' => 'Praktikum IoT Modul 4', 'borrowing_id' => 1],
-];
-$rejected = $rejected ?? [
-    ['ticket' => 'TRX-2026-004', 'applicant_name' => 'Drs. Eko Wahyudi', 'item_name' => 'Jangka Sorong Mitutoyo Digital', 'borrow_date' => '26 Jul 2026', 'purpose' => 'Pengukuran Presisi Poros'],
-];
-$approved = $approved ?? [
-    ['ticket' => 'TRX-2026-002', 'applicant_name' => 'M. Farhan Pratama', 'item_name' => 'Scanner OBD2 Diagnostic Tool', 'borrow_date' => '20 Jul 2026', 'return_date' => '22 Jul 2026', 'pickup_status' => 'Siap Diambil'],
-    ['ticket' => 'TRX-2026-003', 'applicant_name' => 'Drs. Eko Wahyudi', 'item_name' => 'Mesin Las SMAW Inverter 160A', 'borrow_date' => '25 Jul 2026', 'return_date' => '27 Jul 2026', 'pickup_status' => 'Siap Diambil'],
-];
+$pending = $pending ?? [];
+$rejected = $rejected ?? [];
+$approved = $approved ?? [];
 
 require __DIR__ . '/../layouts/header.php';
 ?>
@@ -45,7 +38,7 @@ require __DIR__ . '/../layouts/header.php';
     <table class="table">
       <thead>
         <tr>
-          <th>No. Tiket</th><th>Nama Pemohon</th><th>Barang</th><th>Tgl Pinjam</th><th>Keperluan</th><th>Tindakan Admin</th>
+          <th>No. Tiket</th><th>Nama Pemohon</th><th>Barang</th><th>Tgl Pinjam</th><th>Jumlah</th><th>Tindakan Admin</th>
         </tr>
       </thead>
       <tbody>
@@ -54,14 +47,14 @@ require __DIR__ . '/../layouts/header.php';
         <?php endif; ?>
         <?php foreach ($pending as $row): ?>
         <tr>
-          <td class="cell-strong"><?= e($row['ticket']) ?></td>
-          <td><?= e($row['applicant_name']) ?><?= !empty($row['applicant_role']) ? ' <span class="cell-mute">(' . e($row['applicant_role']) . ')</span>' : '' ?></td>
+          <td class="cell-strong">TRX-<?= str_pad((string) $row['borrowing_id'], 4, '0', STR_PAD_LEFT) ?></td>
+          <td><?= e($row['full_name']) ?> <span class="cell-mute">(<?= e($row['role']) ?>)</span></td>
           <td><?= e($row['item_name']) ?></td>
-          <td class="cell-mute"><?= e($row['borrow_date']) ?></td>
-          <td class="cell-mute"><?= e($row['purpose']) ?></td>
+          <td class="cell-mute"><?= e($row['request_date']) ?></td>
+          <td class="cell-mute"><?= (int) $row['quantity'] ?></td>
           <td>
             <div class="table-actions">
-              <form action="/admin/approvals/<?= (int) $row['borrowing_id'] ?>/reject" method="POST" data-confirm="Tolak permohonan <?= e($row['ticket']) ?>?">
+              <form action="/admin/approvals/<?= (int) $row['borrowing_id'] ?>/reject" method="POST" data-confirm="Tolak permohonan ini?">
                 <button type="submit" class="btn btn-danger btn-sm">Tolak</button>
               </form>
               <form action="/admin/approvals/<?= (int) $row['borrowing_id'] ?>/approve" method="POST">
@@ -101,11 +94,11 @@ require __DIR__ . '/../layouts/header.php';
         <?php endif; ?>
         <?php foreach ($rejected as $row): ?>
         <tr>
-          <td class="cell-strong"><?= e($row['ticket']) ?></td>
-          <td><?= e($row['applicant_name']) ?></td>
+          <td class="cell-strong">TRX-<?= str_pad((string) $row['borrowing_id'], 4, '0', STR_PAD_LEFT) ?></td>
+          <td><?= e($row['full_name']) ?></td>
           <td><?= e($row['item_name']) ?></td>
-          <td class="cell-mute"><?= e($row['borrow_date']) ?></td>
-          <td class="cell-mute"><?= e($row['purpose']) ?></td>
+          <td class="cell-mute"><?= e($row['request_date']) ?></td>
+          <td class="cell-mute"><?= (int) $row['quantity'] ?></td>
           <td><span class="badge badge-danger">Ditolak</span></td>
         </tr>
         <?php endforeach; ?>
@@ -139,12 +132,12 @@ require __DIR__ . '/../layouts/header.php';
         <?php endif; ?>
         <?php foreach ($approved as $row): ?>
         <tr>
-          <td class="cell-strong"><?= e($row['ticket']) ?></td>
-          <td><?= e($row['applicant_name']) ?></td>
+          <td class="cell-strong">TRX-<?= str_pad((string) $row['borrowing_id'], 4, '0', STR_PAD_LEFT) ?></td>
+          <td><?= e($row['full_name']) ?></td>
           <td><?= e($row['item_name']) ?></td>
-          <td class="cell-mute"><?= e($row['borrow_date']) ?></td>
-          <td class="cell-mute"><?= e($row['return_date']) ?></td>
-          <td><span class="badge badge-success"><?= e($row['pickup_status']) ?></span></td>
+          <td class="cell-mute"><?= e($row['request_date']) ?></td>
+          <td class="cell-mute"><?= e($row['expected_return_date']) ?></td>
+          <td><span class="badge badge-success"><?= e($row['lending_status'] ?? 'Menunggu Pengambilan') ?></span></td>
         </tr>
         <?php endforeach; ?>
       </tbody>

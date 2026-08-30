@@ -3,8 +3,7 @@
  * Guru > Katalog Barang
  *
  * @var array  $items      Baris dari tabel `items` JOIN `categories`.
- *   [ 'item_id', 'code', 'name', 'description', 'jurusan',
- *     'available_stock', 'in_stock' (bool) ]
+ *   [ 'item_id', 'name', 'description', 'category_name', 'available_stock' ]
  * @var array  $jurusanList  Daftar jurusan untuk filter dropdown.
  * @var string $selectedJurusan  Filter aktif (opsional).
  */
@@ -14,12 +13,7 @@ $activeMenu = 'catalog';
 $jurusanList = $jurusanList ?? ['RPL / TKJ', 'Teknik Kapal', 'Teknik Otomotif', 'Nautika'];
 $selectedJurusan = $selectedJurusan ?? '';
 
-$items = $items ?? [
-    ['item_id' => 1, 'code' => 'LAB-RPL-012', 'name' => 'Arduino Uno R3 Starter Kit', 'description' => 'Microcontroller, sensor shield & LCD I2C', 'jurusan' => 'RPL / TKJ', 'available_stock' => 3, 'in_stock' => true],
-    ['item_id' => 2, 'code' => 'BKL-LAS-004', 'name' => 'Mesin Las SMAW Inverter 160A', 'description' => 'Kedok las otomatis &amp; tang elektroda perkapalan', 'jurusan' => 'Teknik Kapal', 'available_stock' => 0, 'in_stock' => false],
-    ['item_id' => 3, 'code' => 'TKR-SCAN-001', 'name' => 'Scanner OBD2 Diagnostic Tool', 'description' => 'Alat diagnosa sensor injeksi kendaraan', 'jurusan' => 'Teknik Otomotif', 'available_stock' => 2, 'in_stock' => true],
-    ['item_id' => 4, 'code' => 'NAV-PREC-003', 'name' => 'Jangka Sorong Mitutoyo Digital', 'description' => 'Caliper presisi digital 0.01mm', 'jurusan' => 'Nautika', 'available_stock' => 8, 'in_stock' => true],
-];
+$items = $items ?? [];
 
 require __DIR__ . '/../layouts/header.php';
 ?>
@@ -49,10 +43,10 @@ require __DIR__ . '/../layouts/header.php';
   <div class="catalog-card">
     <div class="catalog-card-top">
       <div>
-        <div class="catalog-jurusan"><?= e($item['jurusan']) ?></div>
+        <div class="catalog-jurusan"><?= e($item['category_name']) ?></div>
         <p class="catalog-name"><?= e($item['name']) ?></p>
       </div>
-      <?php if ($item['in_stock']): ?>
+      <?php if ((int) $item['available_stock'] > 0): ?>
         <span class="badge badge-success">Tersedia (<?= (int) $item['available_stock'] ?>)</span>
       <?php else: ?>
         <span class="badge badge-danger">Habis (Out of Stock)</span>
@@ -60,8 +54,8 @@ require __DIR__ . '/../layouts/header.php';
     </div>
     <p class="catalog-desc"><?= e($item['description']) ?></p>
     <div class="catalog-footer">
-      <span class="catalog-code"><?= e($item['code']) ?></span>
-      <?php if ($item['in_stock']): ?>
+      <span class="catalog-code">ITEM-<?= (int) $item['item_id'] ?></span>
+      <?php if ((int) $item['available_stock'] > 0): ?>
         <!-- NOTE: mengarah ke form pengajuan peminjaman (kuantitas, tgl kembali, keperluan).
              View ini belum termasuk dalam 17 file yang diminta — tambahkan
              app/Views/guru/borrow-form.php + CatalogController::borrowForm()/borrow(). -->

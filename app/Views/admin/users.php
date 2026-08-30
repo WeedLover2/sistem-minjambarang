@@ -14,11 +14,7 @@ $roleBadge = [
     'MURID' => 'badge-success',
 ];
 
-$users = $users ?? [
-    ['user_id' => 1, 'username' => 'admin.sarpras', 'full_name' => 'Administrator Sarpras', 'role' => 'ADMIN', 'identity_number' => '-'],
-    ['user_id' => 2, 'username' => 'eko.wahyudi', 'full_name' => 'Drs. Eko Wahyudi', 'role' => 'GURU', 'identity_number' => '19780412 200501 1 003'],
-    ['user_id' => 3, 'username' => 'farhan.pratama', 'full_name' => 'M. Farhan Pratama', 'role' => 'MURID', 'identity_number' => '0051234567'],
-];
+$users = $users ?? [];
 
 require __DIR__ . '/../layouts/header.php';
 ?>

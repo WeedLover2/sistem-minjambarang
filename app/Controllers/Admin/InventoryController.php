@@ -25,6 +25,13 @@ class InventoryController extends Controller
         ]);
     }
 
+    public function create(): void
+    {
+        $this->view('admin/inventory-create', [
+            'categories' => $this->categoryModel->all('name'),
+        ]);
+    }
+
     public function store(): void
     {
         $totalStock = (int) $this->input('total_stock');
@@ -58,6 +65,19 @@ class InventoryController extends Controller
     {
         $id = (int) $this->input('item_id');
         $this->itemModel->delete($id);
+        $this->redirect('/admin/inventory');
+    }
+
+    public function toggleStock(): void
+    {
+        $id = (int) $this->input('item_id');
+        $item = $this->itemModel->find($id);
+
+        if ($item) {
+            $availableStock = (int) $item['available_stock'] > 0 ? 0 : (int) $item['total_stock'];
+            $this->itemModel->update($id, ['available_stock' => $availableStock]);
+        }
+
         $this->redirect('/admin/inventory');
     }
 }

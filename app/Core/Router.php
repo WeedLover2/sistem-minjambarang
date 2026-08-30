@@ -23,13 +23,30 @@ class Router
     public function dispatch(string $method, string $uri): void
     {
         $uri = $this->normalize((string) parse_url($uri, PHP_URL_PATH));
-        $route = $this->routes[$method][$uri] ?? null;
+        $route = null;
+        $params = [];
+
+        foreach ($this->routes[$method] ?? [] as $routeUri => $candidate) {
+            $pattern = preg_replace_callback(
+                '/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/',
+                fn (array $match) => '(?P<' . $match[1] . '>[^/]+)',
+                $routeUri
+            );
+
+            if (preg_match('#^' . $pattern . '$#', $uri, $matches)) {
+                $route = $candidate;
+                $params = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
+                break;
+            }
+        }
 
         if (!$route) {
             http_response_code(404);
             require __DIR__ . '/../Views/errors/404.php';
             return;
         }
+
+        $_GET = array_merge($_GET, $params);
 
         // Middleware, mendukung sintaks "RoleGuard:ADMIN"
         foreach ($route['middleware'] as $middleware) {

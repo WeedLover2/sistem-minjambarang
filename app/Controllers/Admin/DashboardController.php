@@ -4,7 +4,6 @@ namespace App\Controllers\Admin;
 
 use App\Core\Controller;
 use App\Models\Borrowing;
-use App\Models\ItemProposal;
 use App\Models\Item;
 
 class DashboardController extends Controller
@@ -12,14 +11,18 @@ class DashboardController extends Controller
     public function index(): void
     {
         $borrowingModel = new Borrowing();
-        $proposalModel  = new ItemProposal();
         $itemModel      = new Item();
+        $stats = $borrowingModel->dashboardStats();
 
         $this->view('admin/dashboard', [
-            'pendingApprovals' => count($borrowingModel->findPendingApprovals()),
-            'pendingProposals' => count($proposalModel->findPending()),
-            'overdueItems'     => count($borrowingModel->findOverdue()),
-            'totalItems'       => count($itemModel->all()),
+            'totalEquipment'   => $itemModel->totalStock(),
+            'totalBorrowing'   => $stats['total'],
+            'returnedBorrowing' => $stats['returned'],
+            'notReturnedBorrowing' => $stats['not_returned'],
+            'overdueBorrowing' => $stats['overdue'],
+            'pendingBorrowing' => $stats['pending'],
+            'approvedBorrowing' => $stats['approved'],
+            'rejectedBorrowing' => $stats['rejected'],
         ]);
     }
 }

@@ -28,6 +28,11 @@ class Item extends Model
         return $this->db->query($sql)->fetchAll();
     }
 
+    public function totalStock(): int
+    {
+        return (int) $this->db->query('SELECT COALESCE(SUM(total_stock), 0) FROM items')->fetchColumn();
+    }
+
     public function searchByName(string $keyword): array
     {
         $stmt = $this->db->prepare(
@@ -46,9 +51,9 @@ class Item extends Model
         $stmt = $this->db->prepare(
             'UPDATE items
              SET available_stock = available_stock - :qty
-             WHERE item_id = :id AND available_stock >= :qty'
+               WHERE item_id = :id AND available_stock >= :required_qty'
         );
-        $stmt->execute(['qty' => $qty, 'id' => $itemId]);
+           $stmt->execute(['qty' => $qty, 'id' => $itemId, 'required_qty' => $qty]);
 
         return $stmt->rowCount() > 0;
     }

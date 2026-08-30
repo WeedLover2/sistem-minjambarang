@@ -20,4 +20,17 @@ class CatalogController extends Controller
             'items' => $this->itemModel->allWithCategory(),
         ]);
     }
+
+    public function borrowForm(): void
+    {
+        $item = $this->itemModel->find((int) $this->input('item_id'));
+
+        if (!$item || (int) $item['available_stock'] < 1) {
+            http_response_code(404);
+            require __DIR__ . '/../../Views/errors/404.php';
+            return;
+        }
+
+        $this->view('siswa/borrow-form', ['borrowItem' => $item]);
+    }
 }

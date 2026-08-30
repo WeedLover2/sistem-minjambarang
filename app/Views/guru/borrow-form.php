@@ -1,0 +1,22 @@
+<?php
+$pageTitle = 'Form Peminjaman';
+$activeMenu = 'catalog';
+require __DIR__ . '/../layouts/header.php';
+?>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <p class="card-title">Ajukan Peminjaman</p>
+      <p class="card-subtitle"><?= e($borrowItem['name']) ?> | Stok tersedia: <?= (int) $borrowItem['available_stock'] ?></p>
+    </div>
+  </div>
+  <form method="POST" action="/guru/catalog/<?= (int) $borrowItem['item_id'] ?>/borrow">
+    <div class="field"><label for="quantity">Jumlah</label><input id="quantity" name="quantity" type="number" min="1" max="<?= (int) $borrowItem['available_stock'] ?>" value="1" required></div>
+    <div class="field"><label for="expected_return_date">Rencana Tanggal Kembali</label><input id="expected_return_date" name="expected_return_date" type="date" required></div>
+    <button class="btn btn-primary" type="submit">Ajukan Peminjaman</button>
+    <a class="btn btn-outline" href="/guru/catalog">Batal</a>
+  </form>
+</div>
+
+<?php require __DIR__ . '/../layouts/footer.php'; ?>

@@ -21,6 +21,24 @@ class UserController extends Controller
         ]);
     }
 
+    public function create(): void
+    {
+        $this->view('admin/user-create');
+    }
+
+    public function edit(): void
+    {
+        $user = $this->userModel->find((int) $this->input('user_id'));
+
+        if (!$user) {
+            http_response_code(404);
+            require __DIR__ . '/../../Views/errors/404.php';
+            return;
+        }
+
+        $this->view('admin/user-edit', ['user' => $user]);
+    }
+
     public function store(): void
     {
         $this->userModel->createUser(
