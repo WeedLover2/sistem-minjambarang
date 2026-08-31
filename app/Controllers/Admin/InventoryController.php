@@ -108,7 +108,21 @@ class InventoryController extends Controller
     public function deleteCategory(): void
     {
         $id = (int) $this->input('category_id');
+        
         if ($id > 0) {
+            // Cek apakah ada items yang menggunakan kategori ini
+            $dependentCount = $this->itemModel->countByCategory($id);
+            
+            if ($dependentCount > 0) {
+                // Jangan delete, redirect dengan pesan error
+                $this->view('admin/inventory-master', [
+                    'categories' => $this->categoryModel->all('name'),
+                    'jurusan'    => $this->jurusanModel->all('name'),
+                    'error'      => "Tidak dapat menghapus kategori ini. Ada {$dependentCount} item yang masih menggunakan kategori tersebut. Silakan hapus atau ubah kategori item terlebih dahulu.",
+                ]);
+                return;
+            }
+            
             $this->categoryModel->delete($id);
         }
 
@@ -118,7 +132,21 @@ class InventoryController extends Controller
     public function deleteJurusan(): void
     {
         $id = (int) $this->input('jurusan_id');
+        
         if ($id > 0) {
+            // Cek apakah ada items yang menggunakan jurusan ini
+            $dependentCount = $this->itemModel->countByJurusan($id);
+            
+            if ($dependentCount > 0) {
+                // Jangan delete, redirect dengan pesan error
+                $this->view('admin/inventory-master', [
+                    'categories' => $this->categoryModel->all('name'),
+                    'jurusan'    => $this->jurusanModel->all('name'),
+                    'error'      => "Tidak dapat menghapus jurusan ini. Ada {$dependentCount} item yang masih menggunakan jurusan tersebut. Silakan hapus atau ubah jurusan item terlebih dahulu.",
+                ]);
+                return;
+            }
+            
             $this->jurusanModel->delete($id);
         }
 

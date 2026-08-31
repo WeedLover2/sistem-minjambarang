@@ -3,8 +3,15 @@ $pageTitle = 'Master Kategori & Jurusan';
 $activeMenu = 'inventory';
 $categories = $categories ?? [];
 $jurusan = $jurusan ?? [];
+$error = $error ?? null;
 require __DIR__ . '/../layouts/header.php';
 ?>
+
+<?php if ($error): ?>
+  <div class="alert alert-danger" style="margin-bottom: 24px;">
+    <strong>⚠️ Gagal Menghapus:</strong> <?= e($error) ?>
+  </div>
+<?php endif; ?>
 
 <div class="card" style="margin-bottom: 24px;">
   <div class="card-header">

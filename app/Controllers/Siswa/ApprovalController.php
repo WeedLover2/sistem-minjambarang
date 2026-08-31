@@ -26,11 +26,22 @@ class ApprovalController extends Controller
 
     public function store(): void
     {
+        $expectedReturnDate = $this->input('expected_return_date');
+        
+        // Validasi: tanggal harus di masa depan
+        if ($expectedReturnDate <= date('Y-m-d')) {
+            $this->view('siswa/borrow-form', [
+                'borrowItem' => (new \App\Models\Item())->find((int) $this->input('item_id')),
+                'error' => 'Tanggal pengembalian harus di masa depan (besok atau lebih).',
+            ]);
+            return;
+        }
+        
         $this->borrowingModel->create([
             'user_id'               => $_SESSION['user_id'],
             'item_id'                => (int) $this->input('item_id'),
             'quantity'               => (int) $this->input('quantity'),
-            'expected_return_date'   => $this->input('expected_return_date'),
+            'expected_return_date'   => $expectedReturnDate,
         ]);
 
         $this->redirect('/siswa/my-approvals');

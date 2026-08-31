@@ -28,6 +28,7 @@ CREATE TABLE items (
     jurusan_id INT NULL,
     name VARCHAR(150) NOT NULL,
     description TEXT,
+    location VARCHAR(150),
     total_stock INT NOT NULL,
     available_stock INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

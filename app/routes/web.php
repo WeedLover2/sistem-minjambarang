@@ -9,6 +9,7 @@ use App\Controllers\Siswa\{CatalogController as SiswaCatalogController,
 use App\Middleware\{AuthGuard, RoleGuard};
 
 // Public
+$router->get('/', [\App\Controllers\LandingController::class, 'index']);
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login']);
 $router->post('/logout', [AuthController::class, 'logout'], [AuthGuard::class]);

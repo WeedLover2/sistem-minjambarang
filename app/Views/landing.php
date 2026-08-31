@@ -1,6 +1,16 @@
 <?php
-$pageTitle = 'Beranda';
-$activeMenu = '';
+
+declare(strict_types=1);
+
+if (!function_exists('e')) {
+    function e(?string $value): string
+    {
+        return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
+    }
+}
+
+$pageTitle = $pageTitle ?? 'Beranda';
+$activeMenu = $activeMenu ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -8,14 +18,14 @@ $activeMenu = '';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle) ?> — Sistem Inventaris</title>
-  <link rel="stylesheet" href="/assets/css/landing.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body class="landing-page">
   <header class="landing-header">
     <div class="container nav-wrap">
       <div class="brand">
-        <div class="brand-mark">SI</div>
-        <span>Sistem Inventaris</span>
+        <div class="brand-mark">EL</div>
+        <span>E - Lending</span>
       </div>
 
       <nav class="nav-menu" aria-label="Main navigation">

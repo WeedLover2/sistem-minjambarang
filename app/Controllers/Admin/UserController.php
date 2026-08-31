@@ -55,13 +55,19 @@ class UserController extends Controller
     public function update(): void
     {
         $id = (int) $this->input('user_id');
-
-        $this->userModel->update($id, [
+        $updateData = [
             'full_name'       => $this->input('full_name'),
             'role'            => $this->input('role'),
             'identity_number' => $this->input('identity_number'),
-        ]);
+        ];
+        
+        // Jika password baru diberikan, hash dan tambahkan ke update
+        $newPassword = trim((string) $this->input('password', ''));
+        if ($newPassword !== '') {
+            $updateData['password_hash'] = password_hash($newPassword, PASSWORD_DEFAULT);
+        }
 
+        $this->userModel->update($id, $updateData);
         $this->redirect('/admin/users');
     }
 
