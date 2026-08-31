@@ -18,7 +18,7 @@ $filteredBorrowings = array_values(array_filter($borrowings, function (array $bo
 
   return ($borrowing['lending_status'] ?? null) === $statusFilter;
 }));
-$finePerDay = 2000;
+$finePerDay = (int) ((new \App\Models\Setting())->get('fine_per_day', 2000));
 $activeBorrowings = array_filter($borrowings, fn (array $borrowing): bool => in_array($borrowing['lending_status'] ?? null, ['SEDANG_DIPINJAM', 'JATUH_TEMPO'], true));
 $overdueBorrowings = array_filter($borrowings, function (array $borrowing): bool {
   return ($borrowing['lending_status'] ?? null) === 'JATUH_TEMPO'
@@ -36,6 +36,10 @@ require __DIR__ . '/../layouts/header.php';
   <div class="stat-card"><div class="stat-label">Total Barang Dipinjam</div><div class="stat-value"><?= count($activeBorrowings) ?></div></div>
   <div class="stat-card"><div class="stat-label">Barang Jatuh Tempo</div><div class="stat-value accent-red"><?= count($overdueBorrowings) ?></div></div>
   <div class="stat-card"><div class="stat-label">Total Denda</div><div class="stat-value accent-orange">Rp <?= number_format($totalFine, 0, ',', '.') ?></div></div>
+</div>
+
+<div class="fine-info-banner">
+  <strong>Informasi Denda:</strong> saat ini berlaku denda Rp <?= number_format($finePerDay, 0, ',', '.') ?> per hari untuk keterlambatan pengembalian.
 </div>
 
 <div class="card monitor-panel">

@@ -3,6 +3,8 @@
  * Admin > Dashboard & Stat
  *
  * @var int $totalEquipment       Total unit alat/inventaris (SUM total_stock).
+ * @var int $totalGuru            Total pengguna dengan role guru.
+ * @var int $totalSiswa           Total pengguna dengan role siswa.
  * @var int $totalBorrowing       Total transaksi peminjaman.
  * @var int $returnedBorrowing    Peminjaman yang sudah dikembalikan.
  * @var int $notReturnedBorrowing Peminjaman yang belum dikembalikan.
@@ -12,6 +14,8 @@ $pageTitle  = 'Dashboard Analytics';
 $activeMenu = 'dashboard';
 
 $totalEquipment = $totalEquipment ?? 0;
+$totalGuru = $totalGuru ?? 0;
+$totalSiswa = $totalSiswa ?? 0;
 $totalBorrowing = $totalBorrowing ?? 0;
 $returnedBorrowing = $returnedBorrowing ?? 0;
 $notReturnedBorrowing = $notReturnedBorrowing ?? 0;
@@ -27,6 +31,14 @@ require __DIR__ . '/../layouts/header.php';
   <div class="stat-card">
     <div class="stat-label">Total Equipment</div>
     <div class="stat-value"><?= number_format($totalEquipment, 0, ',', '.') ?></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Guru</div>
+    <div class="stat-value accent-blue"><?= number_format($totalGuru, 0, ',', '.') ?></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Siswa</div>
+    <div class="stat-value accent-purple"><?= number_format($totalSiswa, 0, ',', '.') ?></div>
   </div>
   <div class="stat-card">
     <div class="stat-label">Total Peminjaman</div>

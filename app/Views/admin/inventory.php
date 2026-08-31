@@ -19,7 +19,10 @@ require __DIR__ . '/../layouts/header.php';
       <p class="card-title">Manajemen Stok Inventaris Peralatan</p>
       <p class="card-subtitle">Ubah ketersediaan unit dan kelola status ketersediaan stok (Tersedia / Out of Stock)</p>
     </div>
-    <a href="/admin/inventory/create" class="btn btn-primary"><?= icon('plus', 15) ?> Tambah Unit Baru</a>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="/admin/inventory/create" class="btn btn-primary"><?= icon('plus', 15) ?> Tambah Unit Baru</a>
+      <a href="/admin/inventory/master" class="btn btn-outline"><?= icon('folder', 15) ?> Kelola Kategori & Jurusan</a>
+    </div>
   </div>
 
   <div class="table-wrap">
@@ -37,7 +40,7 @@ require __DIR__ . '/../layouts/header.php';
         <tr>
           <td class="cell-strong">ITEM-<?= (int) $item['item_id'] ?></td>
           <td><?= e($item['name']) ?></td>
-          <td class="cell-mute"><?= e($item['category_name']) ?></td>
+          <td class="cell-mute"><?= e($item['jurusan_name'] ?? $item['category_name']) ?></td>
           <td><?= (int) $item['total_stock'] ?></td>
           <td><?= (int) $item['total_stock'] - (int) $item['available_stock'] ?></td>
           <td>

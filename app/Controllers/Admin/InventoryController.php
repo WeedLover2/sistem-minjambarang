@@ -5,16 +5,19 @@ namespace App\Controllers\Admin;
 use App\Core\Controller;
 use App\Models\Item;
 use App\Models\Category;
+use App\Models\Jurusan;
 
 class InventoryController extends Controller
 {
     protected Item $itemModel;
     protected Category $categoryModel;
+    protected Jurusan $jurusanModel;
 
     public function __construct()
     {
         $this->itemModel     = new Item();
         $this->categoryModel = new Category();
+        $this->jurusanModel  = new Jurusan();
     }
 
     public function index(): void
@@ -25,21 +28,33 @@ class InventoryController extends Controller
         ]);
     }
 
+    public function masterData(): void
+    {
+        $this->view('admin/inventory-master', [
+            'categories' => $this->categoryModel->all('name'),
+            'jurusan'    => $this->jurusanModel->all('name'),
+        ]);
+    }
+
     public function create(): void
     {
         $this->view('admin/inventory-create', [
             'categories' => $this->categoryModel->all('name'),
+            'jurusan'    => $this->jurusanModel->all('name'),
         ]);
     }
 
     public function store(): void
     {
         $totalStock = (int) $this->input('total_stock');
+        $jurusanId  = $this->input('jurusan_id');
 
         $this->itemModel->create([
             'category_id'     => (int) $this->input('category_id'),
+            'jurusan_id'      => $jurusanId !== '' ? (int) $jurusanId : null,
             'name'            => $this->input('name'),
             'description'     => $this->input('description'),
+            'location'        => trim((string) $this->input('location', '')),
             'total_stock'     => $totalStock,
             'available_stock' => $totalStock,
         ]);
@@ -50,15 +65,64 @@ class InventoryController extends Controller
     public function update(): void
     {
         $id = (int) $this->input('item_id');
+        $jurusanId = $this->input('jurusan_id');
 
         $this->itemModel->update($id, [
             'category_id' => (int) $this->input('category_id'),
+            'jurusan_id'  => $jurusanId !== '' ? (int) $jurusanId : null,
             'name'        => $this->input('name'),
             'description' => $this->input('description'),
+            'location'    => trim((string) $this->input('location', '')),
             'total_stock' => (int) $this->input('total_stock'),
         ]);
 
         $this->redirect('/admin/inventory');
+    }
+
+    public function storeCategory(): void
+    {
+        $name = trim((string) $this->input('category_name'));
+        if ($name !== '') {
+            $this->categoryModel->create([
+                'name' => $name,
+                'description' => trim((string) $this->input('category_description', '')),
+            ]);
+        }
+
+        $this->redirect('/admin/inventory/master');
+    }
+
+    public function storeJurusan(): void
+    {
+        $name = trim((string) $this->input('jurusan_name'));
+        if ($name !== '') {
+            $this->jurusanModel->create([
+                'name' => $name,
+                'description' => trim((string) $this->input('jurusan_description', '')),
+            ]);
+        }
+
+        $this->redirect('/admin/inventory/master');
+    }
+
+    public function deleteCategory(): void
+    {
+        $id = (int) $this->input('category_id');
+        if ($id > 0) {
+            $this->categoryModel->delete($id);
+        }
+
+        $this->redirect('/admin/inventory/master');
+    }
+
+    public function deleteJurusan(): void
+    {
+        $id = (int) $this->input('jurusan_id');
+        if ($id > 0) {
+            $this->jurusanModel->delete($id);
+        }
+
+        $this->redirect('/admin/inventory/master');
     }
 
     public function destroy(): void

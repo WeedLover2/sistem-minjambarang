@@ -1,7 +1,13 @@
 CREATE TABLE categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
-    location VARCHAR(100) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE jurusan (
+    jurusan_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
     description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
@@ -19,12 +25,14 @@ CREATE TABLE users (
 CREATE TABLE items (
     item_id INT AUTO_INCREMENT PRIMARY KEY,
     category_id INT NOT NULL,
+    jurusan_id INT NULL,
     name VARCHAR(150) NOT NULL,
     description TEXT,
     total_stock INT NOT NULL,
     available_stock INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_items_category FOREIGN KEY (category_id) REFERENCES categories(category_id)
+    CONSTRAINT fk_items_category FOREIGN KEY (category_id) REFERENCES categories(category_id),
+    CONSTRAINT fk_items_jurusan FOREIGN KEY (jurusan_id) REFERENCES jurusan(jurusan_id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE borrowings (
@@ -42,6 +50,14 @@ CREATE TABLE borrowings (
     CONSTRAINT fk_borrowings_user FOREIGN KEY (user_id) REFERENCES users(user_id),
     CONSTRAINT fk_borrowings_item FOREIGN KEY (item_id) REFERENCES items(item_id),
     CONSTRAINT fk_borrowings_processed_by FOREIGN KEY (processed_by) REFERENCES users(user_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE settings (
+    setting_id INT AUTO_INCREMENT PRIMARY KEY,
+    setting_key VARCHAR(100) NOT NULL UNIQUE,
+    value VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
 CREATE TABLE item_proposals (

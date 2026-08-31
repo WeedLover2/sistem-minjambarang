@@ -4,20 +4,27 @@ namespace App\Controllers\Guru;
 
 use App\Core\Controller;
 use App\Models\Item;
+use App\Models\Jurusan;
 
 class CatalogController extends Controller
 {
     protected Item $itemModel;
+    protected Jurusan $jurusanModel;
 
     public function __construct()
     {
         $this->itemModel = new Item();
+        $this->jurusanModel = new Jurusan();
     }
 
     public function index(): void
     {
+        $selectedJurusan = trim((string) $this->input('jurusan', ''));
+
         $this->view('guru/catalog', [
-            'items' => $this->itemModel->allWithCategory(),
+            'items' => $this->itemModel->allWithCategory($selectedJurusan),
+            'jurusanList' => $this->jurusanModel->all('name'),
+            'selectedJurusan' => $selectedJurusan,
         ]);
     }
 

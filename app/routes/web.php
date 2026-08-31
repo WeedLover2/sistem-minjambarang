@@ -22,10 +22,16 @@ $router->get('/admin/proposals', [AdminProposalController::class, 'index'], [Aut
 $router->post('/admin/proposals/{proposal_id}/approve', [AdminProposalController::class, 'approve'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->post('/admin/proposals/{proposal_id}/reject', [AdminProposalController::class, 'reject'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->get('/admin/inventory', [InventoryController::class, 'index'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
+$router->get('/admin/inventory/master', [InventoryController::class, 'masterData'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->get('/admin/inventory/create', [InventoryController::class, 'create'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->post('/admin/inventory', [InventoryController::class, 'store'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
+$router->post('/admin/inventory/categories', [InventoryController::class, 'storeCategory'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
+$router->post('/admin/inventory/categories/delete', [InventoryController::class, 'deleteCategory'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
+$router->post('/admin/inventory/jurusan', [InventoryController::class, 'storeJurusan'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
+$router->post('/admin/inventory/jurusan/delete', [InventoryController::class, 'deleteJurusan'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->post('/admin/inventory/{item_id}/toggle-stock', [InventoryController::class, 'toggleStock'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->get('/admin/overdue', [OverdueController::class, 'index'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
+$router->post('/admin/overdue/fine', [OverdueController::class, 'updateFine'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->post('/admin/overdue/{borrowing_id}/mark-overdue', [OverdueController::class, 'markOverdue'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->post('/admin/overdue/{borrowing_id}/return', [OverdueController::class, 'returnItem'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);
 $router->get('/admin/users', [UserController::class, 'index'], [AuthGuard::class, RoleGuard::class . ':ADMIN']);

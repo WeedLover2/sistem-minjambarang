@@ -10,7 +10,7 @@
 $pageTitle  = 'Pengembalian & Denda';
 $activeMenu = 'overdue';
 
-$finePerDay = $finePerDay ?? 2000;
+$finePerDay = (int) ($finePerDay ?? 2000);
 $active = $active ?? [];
 
 require __DIR__ . '/../layouts/header.php';
@@ -22,6 +22,24 @@ require __DIR__ . '/../layouts/header.php';
       <p class="card-title">Monitor Peminjaman Alat</p>
       <p class="card-subtitle">Pantau alat yang sedang dipinjam dan kelola status jatuh tempo.</p>
     </div>
+  </div>
+
+  <div class="fine-setting-card">
+    <div class="fine-setting-header">
+      <div>
+        <div class="fine-label">Denda per Hari</div>
+        <div class="fine-value">Rp <?= number_format($finePerDay, 0, ',', '.') ?> / hari</div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="toggleFineForm">Edit Denda</button>
+    </div>
+
+    <form id="fineForm" class="fine-edit-form" method="POST" action="/admin/overdue/fine">
+      <label for="finePerDayInput">Nominal denda per hari</label>
+      <div class="fine-edit-row">
+        <input id="finePerDayInput" type="number" name="fine_per_day" min="0" step="100" value="<?= (int) $finePerDay ?>" required>
+        <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+      </div>
+    </form>
   </div>
 
   <div class="borrowing-grid">
@@ -47,5 +65,21 @@ require __DIR__ . '/../layouts/header.php';
         <?php endforeach; ?>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toggleBtn = document.getElementById('toggleFineForm');
+    const fineForm = document.getElementById('fineForm');
+
+    if (toggleBtn && fineForm) {
+      fineForm.style.display = 'none';
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = fineForm.style.display === 'none';
+        fineForm.style.display = isHidden ? 'block' : 'none';
+        toggleBtn.textContent = isHidden ? 'Tutup' : 'Edit Denda';
+      });
+    }
+  });
+</script>
 
 <?php require __DIR__ . '/../layouts/footer.php'; ?>

@@ -19,13 +19,26 @@ class Item extends Model
     /**
      * Katalog barang lengkap dengan nama kategori (untuk halaman katalog Guru/Siswa)
      */
-    public function allWithCategory(): array
+    public function allWithCategory(?string $jurusanName = null): array
     {
-        $sql = "SELECT i.*, c.name AS category_name
+        $sql = "SELECT i.*, c.name AS category_name, j.name AS jurusan_name, i.location AS item_location
                 FROM items i
-                JOIN categories c ON c.category_id = i.category_id
-                ORDER BY i.name";
-        return $this->db->query($sql)->fetchAll();
+                LEFT JOIN categories c ON c.category_id = i.category_id
+                LEFT JOIN jurusan j ON j.jurusan_id = i.jurusan_id";
+
+        $params = [];
+        $jurusanName = trim((string) ($jurusanName ?? ''));
+
+        if ($jurusanName !== '') {
+            $sql .= ' WHERE j.name = :jurusanName';
+            $params['jurusanName'] = $jurusanName;
+        }
+
+        $sql .= ' ORDER BY i.name';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt->fetchAll();
     }
 
     public function totalStock(): int

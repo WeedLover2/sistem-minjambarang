@@ -10,7 +10,7 @@
 $pageTitle  = 'Katalog Barang Inventaris';
 $activeMenu = 'catalog';
 
-$jurusanList = $jurusanList ?? ['RPL / TKJ', 'Teknik Kapal', 'Teknik Otomotif', 'Nautika'];
+$jurusanList = $jurusanList ?? [];
 $selectedJurusan = $selectedJurusan ?? '';
 
 $items = $items ?? [];
@@ -28,7 +28,8 @@ require __DIR__ . '/../layouts/header.php';
       <select name="jurusan" class="filter-select" onchange="this.form.submit()">
         <option value="">Semua Jurusan</option>
         <?php foreach ($jurusanList as $j): ?>
-          <option value="<?= e($j) ?>" <?= $selectedJurusan === $j ? 'selected' : '' ?>><?= e($j) ?></option>
+          <?php $jurusanName = is_array($j) ? $j['name'] : $j; ?>
+          <option value="<?= e($jurusanName) ?>" <?= $selectedJurusan === $jurusanName ? 'selected' : '' ?>><?= e($jurusanName) ?></option>
         <?php endforeach; ?>
       </select>
     </form>
@@ -43,7 +44,7 @@ require __DIR__ . '/../layouts/header.php';
   <div class="catalog-card">
     <div class="catalog-card-top">
       <div>
-        <div class="catalog-jurusan"><?= e($item['category_name']) ?></div>
+        <div class="catalog-jurusan"><?= e($item['jurusan_name'] ?? $item['category_name']) ?></div>
         <p class="catalog-name"><?= e($item['name']) ?></p>
       </div>
       <?php if ((int) $item['available_stock'] > 0): ?>
@@ -53,6 +54,7 @@ require __DIR__ . '/../layouts/header.php';
       <?php endif; ?>
     </div>
     <p class="catalog-desc"><?= e($item['description']) ?></p>
+    <div class="catalog-meta"><strong>Lokasi:</strong> <?= e($item['item_location'] ?? 'Belum ditentukan') ?></div>
     <div class="catalog-footer">
       <span class="catalog-code">ITEM-<?= (int) $item['item_id'] ?></span>
       <?php if ((int) $item['available_stock'] > 0): ?>
